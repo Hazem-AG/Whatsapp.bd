@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل استخراج ملفات واتساب - ويندوز</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #004a98;
+            --primary-dark: #003a78;
+            --secondary: #ceae63;
+            --accent: #f59e0b;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            min-height: 100vh;
+        }
+        
+        .code-block {
+            position: relative;
+        }
+        
+        .copy-btn {
+            position: absolute;
+            top: 0.5rem;
+            left: 0.5rem;
+            padding: 0.25rem 0.75rem;
+            font-size: 0.8rem;
+            cursor: pointer;
+            border-radius: 0.375rem;
+            transition: all 0.3s ease;
+        }
+        
+        .step-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border-radius: 50%;
+            font-weight: bold;
+            margin-left: 15px;
+            box-shadow: 0 6px 12px rgba(0, 74, 152, 0.3);
+            font-size: 1.2rem;
+        }
+        
+        .section-header {
+            position: relative;
+            padding-right: 25px;
+            margin-bottom: 2rem;
+        }
+        
+        .section-header::before {
+            content: "";
+            position: absolute;
+            right: 0;
+            top: 0;
+            height: 100%;
+            width: 6px;
+            background: linear-gradient(to bottom, var(--primary), var(--primary-dark));
+            border-radius: 8px;
+        }
+        
+        .card-hover {
+            transition: all 0.4s ease;
+            border-top: 4px solid transparent;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-hover::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to left, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.4s ease;
+        }
+        
+        .card-hover:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background-color: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border-radius: 4px;
+            transition: width 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .progress-fill::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 40px;
+            box-shadow: 0 10px 20px rgba(0, 74, 152, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .logo::after {
+            content: "";
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: rotate(45deg);
+            top: -50%;
+            right: -50%;
+        }
+        
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(0, 74, 152, 0.1);
+            z-index: -1;
+        }
+        
+        .shape-1 {
+            width: 300px;
+            height: 300px;
+            top: -150px;
+            right: -150px;
+        }
+        
+        .shape-2 {
+            width: 200px;
+            height: 200px;
+            bottom: -100px;
+            left: -100px;
+            background: rgba(206, 174, 99, 0.1);
+        }
+        
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+        
+        .badge-primary {
+            background-color: rgba(0, 74, 152, 0.1);
+            color: var(--primary);
+        }
+        
+        .badge-warning {
+            background-color: rgba(206, 174, 99, 0.1);
+            color: var(--secondary);
+        }
+        
+        .badge-danger {
+            background-color: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+        }
+        
+        .tooltip {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 200px;
+            background-color: #1e293b;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 8px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            right: 50%;
+            margin-right: -100px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.8rem;
+        }
+        
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+        
+        .file-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            margin-left: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .file-key {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+        }
+        
+        .file-db {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+        
+        .step-connector {
+            position: absolute;
+            top: 50px;
+            right: 25px;
+            bottom: -30px;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--primary), transparent);
+            z-index: -1;
+        }
+        
+        .step-container {
+            position: relative;
+        }
+        
+        .step-container:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            top: 50px;
+            right: 25px;
+            bottom: -30px;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--primary), transparent);
+            z-index: -1;
+        }
+        
+        .floating-action {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 0 6px 15px rgba(0, 74, 152, 0.4);
+            cursor: pointer;
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+        
+        .floating-action:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(0, 74, 152, 0.5);
+        }
+        
+        .notification {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            padding: 15px 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-right: 4px solid var(--success);
+            transform: translateX(150%);
+            transition: transform 0.4s ease;
+            z-index: 100;
+            max-width: 300px;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+        
+        .checklist-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            margin-left: 10px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        
+        .section-completion {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(0, 74, 152, 0.05);
+            border-radius: 10px;
+            border-right: 4px solid var(--primary);
+        }
+        
+        .completion-text {
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .completion-check {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--success);
+            color: white;
+        }
+
+        /* تحسينات للاستجابة */
+        @media (max-width: 768px) {
+            .step-number {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+                margin-left: 10px;
+            }
+            
+            .section-header {
+                padding-right: 15px;
+            }
+            
+            .card-hover:hover {
+                transform: none;
+            }
+            
+            .floating-action {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+                bottom: 20px;
+                left: 20px;
+            }
+            
+            .notification {
+                bottom: 20px;
+                right: 20px;
+                max-width: 250px;
+            }
+            
+            .step-container:not(:last-child)::after {
+                right: 20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logo {
+                width: 80px;
+                height: 80px;
+                font-size: 30px;
+            }
+            
+            .step-number {
+                width: 35px;
+                height: 35px;
+                font-size: 0.9rem;
+            }
+            
+            .section-header::before {
+                width: 4px;
+            }
+            
+            .badge {
+                font-size: 0.65rem;
+                padding: 0.2rem 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Floating Shapes -->
+    <div class="floating-shape shape-1"></div>
+    <div class="floating-shape shape-2"></div>
+
+    <div class="container mx-auto p-4 md:p-8 max-w-5xl relative">
+        <!-- Logo and Header -->
+        <div class="logo-container">
+            <div class="logo" >
+                      <img src="./logo.png" alt="Logo">
+            </div>
+        </div>
+        
+        <header class="text-center mb-12 bg-white p-6 md:p-8 rounded-2xl shadow-xl border border-slate-200 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#004a98] to-[#ceae63]"></div>
+            <h1 class="text-3xl md:text-5xl font-bold text-slate-900 mb-4 mt-2">دليل استخراج ملفات واتساب</h1>
+            <p class="text-slate-600 text-lg md:text-xl max-w-2xl mx-auto">دليل مفصّل خطوة بخطوة لاستخراج ملفات `key` و `msgstore` على نظام ويندوز</p>
+            
+            <!-- Progress Bar -->
+            <div class="mt-6 md:mt-8 max-w-2xl mx-auto">
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 0%"></div>
+                </div>
+                <div class="flex justify-between text-xs md:text-sm text-slate-500 font-medium">
+                    <span>التحضيرات</span>
+                    <span>التنفيذ</span>
+                    <span>النتيجة</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Warning Alert -->
+        <div class="bg-gradient-to-r from-red-50 to-orange-50 border-r-4 border-red-500 text-red-800 p-4 md:p-6 rounded-2xl mb-10 shadow-lg" role="alert">
+            <div class="flex items-start">
+                <div class="flex-shrink-0 text-xl md:text-2xl mr-3 md:mr-4 mt-1 text-red-500">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg md:text-xl mb-2">تحذير حساس وهام جداً</h3>
+                    <p class="mb-2 text-sm md:text-base">الملفات المطلوبة (`key` و `msgstore`) تسمح بالوصول الكامل إلى جميع محادثات واتساب للمستخدم.</p>
+                    <p class="font-semibold text-sm md:text-base">يرجى المضي قدماً في هذا الدليل فقط بعد الحصول على موافقة صريحة ولأغراض قانونية وأخلاقية.</p>
+                </div>
+            </div>
+        </div>
+
+        <main class="space-y-12">
+            <!-- Section 1: التحضيرات والمتطلبات الأساسية -->
+            <section class="bg-white p-6 md:p-8 rounded-2xl shadow-xl border border-slate-200 relative">
+                <div class="section-header">
+                    <h2 class="text-2xl md:text-3xl font-bold mb-3 text-slate-900 flex items-center">
+                        <span class="step-number">1</span>
+                        التحضيرات والمتطلبات الأساسية
+                        <span class="badge badge-primary">3 خطوات</span>
+                    </h2>
+                    <p class="text-slate-600 text-base md:text-lg pr-12 md:pr-16">هذه الخطوات يجب القيام بها مرة واحدة لتجهيز بيئة العمل قبل البدء بعملية الاستخراج.</p>
+                </div>
+
+                <div class="space-y-8">
+                    <!-- Step 1: USB Debugging -->
+                    <div class="step-container">
+                        <div class="p-5 md:p-7 border rounded-2xl bg-gradient-to-r from-slate-50 to-blue-50 shadow-lg card-hover">
+                            <div class="flex items-start">
+                                <div class="bg-blue-100 text-blue-800 p-2 md:p-3 rounded-xl mr-4 md:mr-5 mt-1 text-lg md:text-xl">
+                                    <i class="fas fa-mobile-alt"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="font-bold text-xl md:text-2xl mb-3 md:mb-4 text-slate-900">تفعيل وضع "تصحيح أخطاء USB" على الهاتف</h3>
+                                    <p class="text-slate-700 mb-4 md:mb-5 text-base md:text-lg leading-relaxed">هذا الإجراء ضروري للسماح للكمبيوتر بالوصول إلى نظام الهاتف لأغراض النسخ الاحتياطي والأوامر البرمجية عبر ADB.</p>
+                                    
+                                    <div class="bg-white p-4 md:p-5 rounded-xl border border-blue-200 shadow-sm">
+                                        <h4 class="font-bold text-blue-800 text-lg md:text-xl mb-3 md:mb-4 flex items-center">
+                                            <i class="fas fa-cog mr-2"></i>
+                                            تفعيل خيارات المطور:
+                                        </h4>
+                                        <div class="checklist-item">
+                                            <div class="checklist-icon">
+                                                <i class="fas fa-check text-xs"></i>
+                                            </div>
+                                            <span class="text-sm md:text-base">اذهب إلى <span class="font-mono bg-blue-100 px-2 py-1 rounded-lg text-blue-800 font-semibold">الإعدادات</span>  <span class="font-mono bg-blue-100 px-2 py-1 rounded-lg text-blue-800 font-semibold">حول الهاتف</span></span>
+                                        </div>
+                                        <div class="checklist-item">
+                                            <div class="checklist-icon">
+                                                <i class="fas fa-check text-xs"></i>
+                                            </div>
+                                            <span class="text-sm md:text-base">اضغط ٧ مرات متتالية على <span class="font-mono bg-blue-100 px-2 py-1 rounded-lg text-blue-800 font-semibold">رقم الإصدار (Build number)</span></span>
+                                        </div>
+                                        <div class="checklist-item">
+                                            <div class="checklist-icon">
+                                                <i class="fas fa-check text-xs"></i>
+                                            </div>
+                                            <span class="text-sm md:text-base">ستظهر رسالة <span class="font-semibold text-green-600">"You are now a developer"</span></span>
+                                        </div>
+                                        
+                                        <h4 class="font-bold text-blue-800 text-lg md:text-xl mt-5 md:mt-6 mb-3 md:mb-4 flex items-center">
+                                            <i class="fas fa-bug mr-2"></i>
+                                            تفعيل USB Debugging:
+                                        </h4>
+                                        <div class="checklist-item">
+                                            <div class="checklist-icon">
+                                                <i class="fas fa-check text-xs"></i>
+                                            </div>
+                                            <span class="text-sm md:text-base">اذهب إلى <span class="font-mono bg-blue-100 px-2 py-1 rounded-lg text-blue-800 font-semibold">الإعدادات</span>  <span class="font-mono bg-blue-100 px-2 py-1 rounded-lg text-blue-800 font-semibold">نظام</span>  <span class="font-mono bg-blue-100 px-2 py-1 rounded-lg text-blue-800 font-semibold">خيارات المطور</span></span>
+                                        </div>
+                                        <div class="checklist-item">
+                                            <div class="checklist-icon">
+                                                <i class="fas fa-check text-xs"></i>
+                                            </div>
+                                            <span class="text-sm md:text-base">فعّل <span class="font-mono bg-blue-100 px-2 py-1 rounded-lg text-blue-800 font-semibold">تصحيح أخطاء USB</span></span>
+                                        </div>
+                                        <div class="checklist-item">
+                                            <div class="checklist-icon">
+                                                <i class="fas fa-check text-xs"></i>
+                                            </div>
+                                            <span class="text-sm md:text-base">اقبل تحذير الأمان الذي يظهر على الشاشة</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 2: Download & Extract Tools -->
+                    <div class="step-container">
+                        <div class="p-5 md:p-7 border rounded-2xl bg-gradient-to-r from-slate-50 to-blue-50 shadow-lg card-hover">
+                            <div class="flex items-start">
+                                <div class="bg-blue-100 text-blue-800 p-2 md:p-3 rounded-xl mr-4 md:mr-5 mt-1 text-lg md:text-xl">
+                                    <i class="fas fa-download"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="font-bold text-xl md:text-2xl mb-3 md:mb-4 text-slate-900">تحميل وفك ضغط الأدوات على الكمبيوتر</h3>
+                                    <p class="text-slate-700 mb-4 md:mb-5 text-base md:text-lg leading-relaxed">قم بتحميل الأدوات وفك ضغطها في مسارات سهلة ومباشرة للوصول إليها عبر PowerShell.</p>
+                                    
+                                    <div class="space-y-6">
+                                        <div class="bg-white p-4 md:p-5 rounded-xl border border-blue-200 shadow-sm">
+                                            <h4 class="font-bold text-sky-800 text-lg md:text-xl mb-3 md:mb-4 flex items-center">
+                                                <i class="fas fa-tools mr-2"></i>
+                                                ADB (Platform-Tools)
+                                                <span class="badge badge-warning">مطلوب</span>
+                                            </h4>
+                                            <p class="text-slate-600 mb-3 md:mb-4 text-sm md:text-base">حمّل الأدوات من رابط جوجل الرسمي، وفك الضغط في:</p>
+                                            <div class="bg-slate-800 text-white p-3 md:p-4 rounded-xl font-mono text-base md:text-lg mb-3 md:mb-4 relative">
+                                                <button class="copy-btn bg-slate-700 hover:bg-slate-600 text-white">نسخ</button>
+                                                <code>C:\platform-tools</code>
+                                            </div>
+                                            <a href="https://developer.android.com/tools/releases/platform-tools" target="_blank" class="inline-flex items-center text-sky-600 hover:text-sky-800 font-semibold text-base md:text-lg">
+                                                <i class="fas fa-external-link-alt ml-2"></i>
+                                                رابط تحميل Platform-Tools
+                                            </a>
+                                        </div>
+
+                                        <div class="bg-white p-4 md:p-5 rounded-xl border border-blue-200 shadow-sm">
+                                            <h4 class="font-bold text-sky-800 text-lg md:text-xl mb-3 md:mb-4 flex items-center">
+                                                <i class="fas fa-key mr-2"></i>
+                                                WhatsApp Key/DB Extractor
+                                                <span class="badge badge-warning">مطلوب</span>
+                                            </h4>
+                                            <p class="text-slate-600 mb-3 md:mb-4 text-sm md:text-base">حمّل ملف ZIP للأداة وفك الضغط في مجلد منفصل. مثال:</p>
+                                            <div class="bg-slate-800 text-white p-3 md:p-4 rounded-xl font-mono text-base md:text-lg mb-3 md:mb-4 relative">
+                                                <button class="copy-btn bg-slate-700 hover:bg-slate-600 text-white">نسخ</button>
+                                                <code>C:\tools\WhatsApp-Key-DB-Extractor</code>
+                                            </div>
+                                            <a href="https://github.com/EliteAndroidApps/WhatsApp-Key-DB-Extractor" target="_blank" class="inline-flex items-center text-sky-600 hover:text-sky-800 font-semibold text-base md:text-lg">
+                                                <i class="fas fa-external-link-alt ml-2"></i>
+                                                رابط تحميل الأداة (GitHub)
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Section Completion -->
+                    <div class="section-completion">
+                        <div class="completion-text text-sm md:text-base">تم إكمال قسم التحضيرات بنجاح!</div>
+                        <div class="completion-check">
+                            <i class="fas fa-check"></i>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: الخطوات التفصيلية على نظام ويندوز -->
+            <section class="bg-white p-6 md:p-8 rounded-2xl shadow-xl border border-slate-200 relative">
+                <div class="section-header">
+                    <h2 class="text-2xl md:text-3xl font-bold mb-3 text-slate-900 flex items-center">
+                        <span class="step-number">2</span>
+                        الخطوات التفصيلية على نظام ويندوز
+                        <span class="badge badge-primary">3 خطوات</span>
+                    </h2>
+                    <p class="text-slate-600 text-base md:text-lg pr-12 md:pr-16">اتبع هذه الأوامر بالتسلسل باستخدام PowerShell. انسخ الأوامر بدقة باستخدام زر "نسخ" المتاح.</p>
+                </div>
+
+                <div class="space-y-8">
+                    <!-- Step 1: Open PowerShell -->
+                    <div class="step-container">
+                        <div class="p-5 md:p-7 border rounded-2xl bg-gradient-to-r from-slate-50 to-blue-50 shadow-lg card-hover">
+                            <div class="flex items-start">
+                                <div class="bg-blue-100 text-blue-800 p-2 md:p-3 rounded-xl mr-4 md:mr-5 mt-1 text-lg md:text-xl">
+                                    <i class="fas fa-terminal"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="font-bold text-xl md:text-2xl mb-3 md:mb-4 text-slate-900">تشغيل PowerShell كمسؤول (Administrator)</h3>
+                                    <p class="text-slate-700 mb-4 md:mb-5 text-base md:text-lg leading-relaxed">انقر بزر الماوس الأيمن على قائمة "ابدأ" (Start) واختر "Windows PowerShell (Admin)" أو "Terminal (Admin)".</p>
+                                    
+                                    <div class="bg-white p-4 md:p-5 rounded-xl border border-blue-200 shadow-sm">
+                                        <h4 class="font-bold text-blue-800 text-lg md:text-xl mb-3 md:mb-4 flex items-center">
+                                            <i class="fas fa-lightbulb mr-2"></i>
+                                            الطريقة البديلة:
+                                        </h4>
+                                        <div class="checklist-item">
+                                            <div class="checklist-icon">
+                                                <i class="fas fa-check text-xs"></i>
+                                            </div>
+                                            <span class="text-sm md:text-base">اضغط على زر <span class="font-mono bg-blue-100 px-2 py-1 rounded-lg text-blue-800 font-semibold">Win + X</span></span>
+                                        </div>
+                                        <div class="checklist-item">
+                                            <div class="checklist-icon">
+                                                <i class="fas fa-check text-xs"></i>
+                                            </div>
+                                            <span class="text-sm md:text-base">اختر <span class="font-mono bg-blue-100 px-2 py-1 rounded-lg text-blue-800 font-semibold">Windows PowerShell (Admin)</span></span>
+                                        </div>
+                                        <div class="checklist-item">
+                                            <div class="checklist-icon">
+                                                <i class="fas fa-check text-xs"></i>
+                                            </div>
+                                            <span class="text-sm md:text-base">قد تظهر نافذة تحكم بحساب المستخدم (UAC)، اضغط "نعم" للمواصلة</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Test ADB Connection -->
+                    <div class="step-container">
+                        <div class="p-5 md:p-7 border rounded-2xl bg-gradient-to-r from-slate-50 to-blue-50 shadow-lg card-hover">
+                            <div class="flex items-start">
+                                <div class="bg-blue-100 text-blue-800 p-2 md:p-3 rounded-xl mr-4 md:mr-5 mt-1 text-lg md:text-xl">
+                                    <i class="fas fa-plug"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="font-bold text-xl md:text-2xl mb-3 md:mb-4 text-slate-900">التحقق من اتصال الهاتف وبدء تشغيل ADB</h3>
+                                    <p class="text-slate-700 mb-4 md:mb-5 text-base md:text-lg leading-relaxed">قم بتوصيل الهاتف الآن. هذه الأوامر تتحقق من أن الكمبيوتر يتعرف على الهاتف عبر ADB.</p>
+                                    
+                                    <div class="bg-slate-800 text-white rounded-xl p-4 md:p-5 font-mono text-base md:text-lg relative mb-4 md:mb-5">
+                                        <button class="copy-btn bg-slate-700 hover:bg-slate-600 text-white">نسخ</button>
+                                        <code>cd C:\platform-tools<br>.\adb.exe devices</code>
+                                    </div>
+                                    
+                                    <div class="bg-white p-4 md:p-5 rounded-xl border border-blue-200 shadow-sm">
+                                        <h4 class="font-bold text-blue-800 text-lg md:text-xl mb-3 md:mb-4 flex items-center">
+                                            <i class="fas fa-info-circle mr-2"></i>
+                                            تفسير النتائج:
+                                        </h4>
+                                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4">
+                                            <div class="bg-green-50 p-3 md:p-4 rounded-lg border border-green-200">
+                                                <h5 class="font-bold text-green-700 mb-1 md:mb-2 text-sm md:text-base">الإخراج المتوقع:</h5>
+                                                <p class="text-green-600 text-xs md:text-sm">رقم تسلسلي يتبعه كلمة "device"</p>
+                                            </div>
+                                            <div class="bg-yellow-50 p-3 md:p-4 rounded-lg border border-yellow-200">
+                                                <h5 class="font-bold text-yellow-700 mb-1 md:mb-2 text-sm md:text-base">إذا ظهرت "unauthorized":</h5>
+                                                <p class="text-yellow-600 text-xs md:text-sm">وافق على رسالة السماح على الهاتف</p>
+                                            </div>
+                                            <div class="bg-red-50 p-3 md:p-4 rounded-lg border border-red-200">
+                                                <h5 class="font-bold text-red-700 mb-1 md:mb-2 text-sm md:text-base">إذا لم يظهر أي جهاز:</h5>
+                                                <p class="text-red-600 text-xs md:text-sm">تأكد من توصيل الكابل بشكل صحيح</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Run Extractor -->
+                    <div class="step-container">
+                        <div class="p-5 md:p-7 border rounded-2xl bg-gradient-to-r from-slate-50 to-blue-50 shadow-lg card-hover">
+                            <div class="flex items-start">
+                                <div class="bg-blue-100 text-blue-800 p-2 md:p-3 rounded-xl mr-4 md:mr-5 mt-1 text-lg md:text-xl">
+                                    <i class="fas fa-cogs"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="font-bold text-xl md:text-2xl mb-3 md:mb-4 text-slate-900">تشغيل أداة الاستخراج وبدء النسخ الاحتياطي</h3>
+                                    <p class="text-slate-700 mb-4 md:mb-5 text-base md:text-lg leading-relaxed">هذه الأوامر توجه الأداة لبدء عملية النسخ الاحتياطي الآمن التي تستخرج المفتاح وقاعدة البيانات.</p>
+                                    
+                                    <div class="bg-slate-800 text-white rounded-xl p-4 md:p-5 font-mono text-base md:text-lg relative mb-4 md:mb-5">
+                                        <button class="copy-btn bg-slate-700 hover:bg-slate-600 text-white">نسخ</button>
+                                        <code>cd C:\tools\WhatsApp-Key-DB-Extractor<br>.\WhatsAppKeyDBExtractor.bat</code>
+                                    </div>
+
+                                    <div class="bg-yellow-50 p-4 md:p-5 rounded-xl border border-yellow-200 shadow-sm mb-4 md:mb-5">
+                                        <h4 class="font-bold text-yellow-800 text-lg md:text-xl mb-2 md:mb-3 flex items-center">
+                                            <i class="fas fa-exclamation-circle mr-2"></i>
+                                            خطوة حاسمة على الهاتف
+                                        </h4>
+                                        <p class="text-yellow-700 text-sm md:text-base">ستظهر نافذة "Back up my data" على شاشة الهاتف. <span class="font-bold">يجب ترك خانة كلمة المرور فارغة تماماً</span> (لا تكتب أي شيء) واضغط على "Back up" أو "OK" للمتابعة. هذا يتيح للأداة إتمام عملية الاستخراج.</p>
+                                    </div>
+                                    
+                                    <div class="bg-white p-4 md:p-5 rounded-xl border border-blue-200 shadow-sm">
+                                        <h4 class="font-bold text-blue-800 text-lg md:text-xl mb-3 md:mb-4 flex items-center">
+                                            <i class="fas fa-clock mr-2"></i>
+                                            ما يحدث خلال العملية:
+                                        </h4>
+                                        <div class="checklist-item">
+                                            <div class="checklist-icon">
+                                                <i class="fas fa-sync-alt text-xs"></i>
+                                            </div>
+                                            <span class="text-sm md:text-base">سيقوم البرنامج بإنشاء نسخة احتياطية مشفرة من قاعدة بيانات واتساب</span>
+                                        </div>
+                                        <div class="checklist-item">
+                                            <div class="checklist-icon">
+                                                <i class="fas fa-sync-alt text-xs"></i>
+                                            </div>
+                                            <span class="text-sm md:text-base">سيتم استخراج مفتاح التشفير من التطبيق</span>
+                                        </div>
+                                        <div class="checklist-item">
+                                            <div class="checklist-icon">
+                                                <i class="fas fa-sync-alt text-xs"></i>
+                                            </div>
+                                            <span class="text-sm md:text-base">قد تستغرق العملية من 1 إلى 5 دقائق حسب حجم المحادثات</span>
+                                        </div>
+                                        <div class="checklist-item">
+                                            <div class="checklist-icon">
+                                                <i class="fas fa-sync-alt text-xs"></i>
+                                            </div>
+                                            <span class="text-sm md:text-base">لا تقم بفصل الهاتف أثناء العملية</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Section Completion -->
+                    <div class="section-completion">
+                        <div class="completion-text text-sm md:text-base">تم إكمال قسم التنفيذ بنجاح!</div>
+                        <div class="completion-check">
+                            <i class="fas fa-check"></i>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: النتيجة النهائية والتغليف الآمن -->
+            <section class="bg-white p-6 md:p-8 rounded-2xl shadow-xl border border-slate-200 relative">
+                <div class="section-header">
+                    <h2 class="text-2xl md:text-3xl font-bold mb-3 text-slate-900 flex items-center">
+                        <span class="step-number">3</span>
+                        النتيجة النهائية والتغليف الآمن
+                        <span class="badge badge-primary">3 خطوات</span>
+                    </h2>
+                    <p class="text-slate-600 text-base md:text-lg pr-12 md:pr-16">بمجرد انتهاء الأداة من العمل (قد يستغرق بضع دقائق)، يمكنك البدء بتغليف الملفات وإرسالها.</p>
+                </div>
+
+                <div class="space-y-8">
+                    <!-- Step 1: Identify Files -->
+                    <div class="step-container">
+                        <div class="p-5 md:p-7 border rounded-2xl bg-gradient-to-r from-slate-50 to-blue-50 shadow-lg card-hover">
+                            <div class="flex items-start">
+                                <div class="bg-blue-100 text-blue-800 p-2 md:p-3 rounded-xl mr-4 md:mr-5 mt-1 text-lg md:text-xl">
+                                    <i class="fas fa-file-alt"></i>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="font-bold text-xl md:text-2xl mb-3 md:mb-4 text-slate-900">تحديد الملفات المطلوبة</h3>
+                                    <p class="text-slate-700 mb-4 md:mb-5 text-base md:text-lg leading-relaxed">إذهب إلى مجلد <span class="font-mono bg-blue-100 px-2 py-1 rounded-lg text-blue-800 font-semibold">C:\tools\WhatsApp-Key-DB-Extractor</span> وابحث عن الملفات التالية:</p>
+                                    
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 mb-4 md:mb-5">
+                                        <div class="bg-white p-4 md:p-5 rounded-xl border border-red-200 shadow-sm">
+                                            <div class="flex items-center mb-3 md:mb-4">
+                                                <div class="file-icon file-key">
+                                                    <i class="fas fa-key"></i>
+                                                </div>
+                                                <h4 class="font-bold text-red-700 text-lg md:text-xl">ملف المفتاح (key)</h4>
+                                            </div>
+                                            <p class="text-slate-600 mb-2 md:mb-3 text-sm md:text-base">ملف صغير جداً (عادة أقل من 1 كيلوبايت)</p>
+                                            <div class="bg-slate-100 p-2 md:p-3 rounded-lg font-mono text-slate-700 text-sm md:text-base">
+                                                key
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="bg-white p-4 md:p-5 rounded-xl border border-green-200 shadow-sm">
+                                            <div class="flex items-center mb-3 md:mb-4">
+                                                <div class="file-icon file-db">
+                                                    <i class="fas fa-database"></i>
+                                                </div>
+                                                <h4 class="font-bold text-green-700 text-lg md:text-xl">قاعدة البيانات (msgstore)</h4>
+                                            </div>
+                                            <p class="text-slate-600 mb-2 md:mb-3 text-sm md:text-base">ملف أكبر حجماً (يختلف حسب حجم المحادثات)</p>
+                                            <div class="bg-slate-100 p-2 md:p-3 rounded-lg font-mono text-slate-700 text-sm md:text-base">
+                                                msgstore.db.crypt12
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="bg-white p-4 md:p-5 rounded-xl border border-blue-200 shadow-sm">
+                                        <h4 class="font-bold text-blue-800 text-lg md:text-xl mb-3 md:mb-4 flex items-center">
+                                            <i class="fas fa-sticky-note mr-2"></i>
+                                            ملاحظات هامة:
+                                        </h4>
+                                        <div class="checklist-item">
+                                            <div class="checklist-icon">
+                                                <i class="fas fa-info text-xs"></i>
+                                            </div>
+                                            <span class="text-sm md:text-base">قد يختلف اسم ملف قاعدة البيانات قليلاً (مثل <span class="font-mono bg-blue-100 px-2 py-1 rounded-lg text-blue-800 font-semibold">msgstore.db.crypt14</span>) حسب إصدار واتساب</span>
+                                        </div>
+                                        <div class="checklist-item">
+                                            <div class="checklist-icon">
+                                                <i class="fas fa-info text-xs"></i>
+                                            </div>
+                                            <span class="text-sm md:text-base">إذا لم تجد الملفات، تأكد من اتباع جميع الخطوات السابقة بدقة</span>
+                                        </div>
+                                        <div class="checklist-item">
+                                            <div class="checklist-icon">
+                                                <i class="fas fa-info text-xs"></i>
+                                            </div>
+                                            <span class="text-sm md:text-base">احفظ نسخة احتياطية من هذه الملفات</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Section Completion -->
+                    <div class="section-completion">
+                        <div class="completion-text text-sm md:text-base">تم إكمال الدليل بنجاح! تهانينا</div>
+                        <div class="completion-check">
+                            <i class="fas fa-check"></i>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Troubleshooting Section -->
+            <section class="p-5 md:p-7 bg-gradient-to-r from-red-50 to-orange-50 border-r-4 border-red-500 rounded-2xl shadow-lg">
+                <h3 class="font-bold text-xl md:text-2xl mb-4 md:mb-5 text-red-800 flex items-center">
+                    <i class="fas fa-tools mr-2 md:mr-3"></i>
+                    حلول سريعة للأخطاء الشائعة
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
+                    <div class="bg-white p-4 md:p-5 rounded-xl border border-red-200 shadow-sm">
+                        <h4 class="font-bold text-red-700 mb-2 md:mb-3 flex items-center text-sm md:text-base">
+                            <i class="fas fa-exclamation-triangle mr-2"></i>
+                            إذا قال `adb devices` "unauthorized":
+                        </h4>
+                        <ul class="list-disc list-inside text-red-700 space-y-1 md:space-y-2 text-xs md:text-sm">
+                            <li>افصل الكابل وأعد توصيله</li>
+                            <li>تأكد من الموافقة على رسالة السماح (Allow USB Debugging) على الهاتف</li>
+                            <li>افحص إعدادات USB على الهاتف (قد تحتاج لتغييرها إلى PTP أو File Transfer)</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-4 md:p-5 rounded-xl border border-red-200 shadow-sm">
+                        <h4 class="font-bold text-red-700 mb-2 md:mb-3 flex items-center text-sm md:text-base">
+                            <i class="fas fa-exclamation-triangle mr-2"></i>
+                            إذا فشل أمر `adb backup`:
+                        </h4>
+                        <ul class="list-disc list-inside text-red-700 space-y-1 md:space-y-2 text-xs md:text-sm">
+                            <li>قد تحتاج إلى تحديث تعريفات USB على جهاز الكمبيوتر</li>
+                            <li>جرب استخدام أداة استخراج أحدث تدعم إصدار أندرويد الحالي</li>
+                            <li>تأكد من أن واتساب مثبت على الهاتف وأنه تم تفعيل النسخ الاحتياطي</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-4 md:p-5 rounded-xl border border-red-200 shadow-sm">
+                        <h4 class="font-bold text-red-700 mb-2 md:mb-3 flex items-center text-sm md:text-base">
+                            <i class="fas fa-exclamation-triangle mr-2"></i>
+                            إذا لم تظهر نافذة النسخ الاحتياطي على الهاتف:
+                        </h4>
+                        <ul class="list-disc list-inside text-red-700 space-y-1 md:space-y-2 text-xs md:text-sm">
+                            <li>تأكد من تفعيل خيارات المطور وUSB Debugging</li>
+                            <li>جرب إعادة تشغيل الهاتف والكمبيوتر</li>
+                            <li>استخدم كابل USB أصلي أو عالي الجودة</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-4 md:p-5 rounded-xl border border-red-200 shadow-sm">
+                        <h4 class="font-bold text-red-700 mb-2 md:mb-3 flex items-center text-sm md:text-base">
+                            <i class="fas fa-exclamation-triangle mr-2"></i>
+                            إذا لم يتم إنشاء الملفات المطلوبة:
+                        </h4>
+                        <ul class="list-disc list-inside text-red-700 space-y-1 md:space-y-2 text-xs md:text-sm">
+                            <li>تأكد من تشغيل PowerShell كمسؤول</li>
+                            <li>تحقق من المسارات الصحيحة للأدوات</li>
+                            <li>جرب تشغيل البرنامج مرة أخرى بعد إعادة التشغيل</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+        
+        <!-- Footer -->
+        <footer class="mt-12 md:mt-16 text-center text-slate-500 p-4 md:p-6 border-t border-slate-200 bg-white rounded-2xl shadow-sm">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-3 md:mb-0">
+                    <p class="font-semibold text-sm md:text-base">© 2023 دليل استخراج ملفات واتساب. جميع الحقوق محفوظة.</p>
+                </div>
+                <div>
+                    <p class="text-xs md:text-sm">يجب استخدام هذا الدليل للأغراض القانونية والأخلاقية فقط.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Floating Action Button -->
+    <div class="floating-action tooltip" id="scrollToTop">
+        <i class="fas fa-arrow-up"></i>
+        <span class="tooltiptext">الرجوع إلى الأعلى</span>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="copyNotification">
+        <div class="flex items-center">
+            <div class="bg-green-100 text-green-800 p-2 rounded-lg mr-3">
+                <i class="fas fa-check"></i>
+            </div>
+            <div>
+                <p class="font-semibold text-sm md:text-base">تم النسخ بنجاح!</p>
+                <p class="text-xs md:text-sm text-slate-600">تم نسخ النص إلى الحافظة</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Logic for copying code blocks
+            const copyButtons = document.querySelectorAll('.copy-btn');
+            const notification = document.getElementById('copyNotification');
+            
+            copyButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const codeBlock = button.nextElementSibling;
+                    // Trim extra spaces/newlines from innerText to get clean command
+                    const codeToCopy = codeBlock.innerText.trim(); 
+
+                    navigator.clipboard.writeText(codeToCopy).then(() => {
+                        const originalText = button.innerText;
+                        button.innerText = 'تم النسخ!';
+                        button.classList.remove('bg-slate-700', 'hover:bg-slate-600');
+                        button.classList.add('bg-green-500', 'hover:bg-green-500');
+                        
+                        // Show notification
+                        notification.classList.add('show');
+                        setTimeout(() => {
+                            notification.classList.remove('show');
+                        }, 3000);
+                        
+                        setTimeout(() => {
+                            button.innerText = originalText;
+                            button.classList.remove('bg-green-500', 'hover:bg-green-500');
+                            button.classList.add('bg-slate-700', 'hover:bg-slate-600');
+                        }, 2000);
+                    }).catch(err => {
+                        console.error('Failed to copy: ', err);
+                    });
+                });
+            });
+            
+            // Progress bar animation
+            const progressFill = document.querySelector('.progress-fill');
+            
+            function updateProgressBar() {
+                const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const scrollPercent = (scrollTop / docHeight) * 100;
+                
+                progressFill.style.width = scrollPercent + '%';
+            }
+            
+            window.addEventListener('scroll', updateProgressBar);
+            window.addEventListener('resize', updateProgressBar);
+            
+            // Initial call to set progress bar
+            updateProgressBar();
+            
+            // Scroll to top functionality
+            const scrollToTopBtn = document.getElementById('scrollToTop');
+            
+            scrollToTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // Show/hide scroll to top button based on scroll position
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    scrollToTopBtn.style.display = 'flex';
+                } else {
+                    scrollToTopBtn.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
